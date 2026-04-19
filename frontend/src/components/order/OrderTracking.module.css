@@ -1,0 +1,45 @@
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.statusList {
+  margin-bottom: 1rem;
+}
+
+.statusRow {
+  padding: 0.5rem 0;
+}
+
+.statusInactive {
+  opacity: 0.5;
+}
+
+.statusActive {
+  font-weight: bold;
+}
+
+.itemsSection {
+  margin-top: 1rem;
+}
+
+.itemsList {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.itemRow {
+  padding: 0.25rem 0;
+}
+
+.summary {
+  margin-top: 1rem;
+}
+
+.backCta {
+  margin-top: 1rem;
+  display: inline-block;
+}

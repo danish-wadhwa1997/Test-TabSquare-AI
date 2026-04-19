@@ -1,0 +1,22 @@
+.headerLink {
+  color: inherit;
+}
+
+.loginHint {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.backLink {
+  margin-top: 1rem;
+  display: inline-block;
+}
+
+.loginCard {
+  margin-top: 1rem;
+}
+
+.loginError {
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}

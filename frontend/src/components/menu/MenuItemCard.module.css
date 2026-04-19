@@ -1,0 +1,52 @@
+.card {
+  padding: 1rem;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.meta {
+  margin-top: 0.5rem;
+}
+
+.tagsRow {
+  margin-top: 0.5rem;
+}
+
+.tag {
+  margin-right: 0.25rem;
+}
+
+.optionGroup {
+  margin-top: 0.5rem;
+}
+
+.select {
+  width: 100%;
+  padding: 0.35rem;
+}
+
+.instructions {
+  margin-top: 0.5rem;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.qtyInput {
+  width: 60px;
+  padding: 0.35rem;
+}
+
+.unavailable {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}

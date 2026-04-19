@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String   // ADMIN, KITCHEN
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  orders       Order[]
+}
+
+model MenuCategory {
+  id        String     @id @default(uuid())
+  name      String
+  sortOrder Int        @map("sort_order")
+  items     MenuItem[]
+}
+
+model MenuItem {
+  id              String                 @id @default(uuid())
+  categoryId      String                 @map("category_id")
+  category        MenuCategory           @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name            String
+  description     String?
+  imageUrl        String?                @map("image_url")
+  basePrice       Decimal                @map("base_price") @db.Decimal(10, 2)
+  prepTimeMinutes Int                    @map("prep_time_minutes")
+  isAvailable     Boolean                @default(true) @map("is_available")
+  stockQuantity   Int?                  @map("stock_quantity") // null = unlimited
+  optionGroups    MenuItemOptionGroup[]
+  tags            MenuItemTag[]
+  orderItems      OrderItem[]
+}
+
+model MenuTag {
+  id    String        @id @default(uuid())
+  name  String
+  slug  String        @unique
+  items MenuItemTag[]
+}
+
+model MenuItemTag {
+  id         String   @id @default(uuid())
+  menuItemId String   @map("menu_item_id")
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  tagId      String   @map("tag_id")
+  tag        MenuTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@unique([menuItemId, tagId])
+  @@map("menu_item_tags")
+}
+
+model MenuItemOptionGroup {
+  id         String           @id @default(uuid())
+  menuItemId String           @map("menu_item_id")
+  menuItem   MenuItem         @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  name       String
+  required   Boolean          @default(false)
+  minSelect  Int              @default(0) @map("min_select")
+  maxSelect  Int              @default(1) @map("max_select")
+  options    MenuItemOption[]
+}
+
+model MenuItemOption {
+  id              String              @id @default(uuid())
+  optionGroupId   String              @map("option_group_id")
+  optionGroup     MenuItemOptionGroup @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
+  name            String
+  priceDelta      Decimal             @default(0) @map("price_delta") @db.Decimal(10, 2)
+  isDefault       Boolean             @default(false) @map("is_default")
+}
+
+model Order {
+  id                 String        @id @default(uuid())
+  customerSessionId String        @map("customer_session_id")
+  userId             String?       @map("user_id")
+  user               User?         @relation(fields: [userId], references: [id])
+  status             String        // RECEIVED, PREPARING, READY, COMPLETED
+  subtotalAmount     Decimal       @map("subtotal_amount") @db.Decimal(10, 2)
+  taxAmount          Decimal       @map("tax_amount") @db.Decimal(10, 2)
+  totalAmount        Decimal       @map("total_amount") @db.Decimal(10, 2)
+  paymentStatus      String        @default("PENDING") @map("payment_status") // PENDING, SUCCESS, FAILED
+  receivedAt        DateTime?     @map("received_at")
+  preparingAt       DateTime?     @map("preparing_at")
+  readyAt           DateTime?     @map("ready_at")
+  completedAt       DateTime?     @map("completed_at")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  items             OrderItem[]
+}
+
+model OrderItem {
+  id                   String             @id @default(uuid())
+  orderId              String             @map("order_id")
+  order                Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId           String             @map("menu_item_id")
+  menuItem             MenuItem           @relation(fields: [menuItemId], references: [id])
+  nameSnapshot         String             @map("name_snapshot")
+  unitPriceSnapshot    Decimal            @map("unit_price_snapshot") @db.Decimal(10, 2)
+  quantity             Int
+  prepTimeMinutesSnapshot Int?            @map("prep_time_minutes_snapshot")
+  specialInstructions  String?            @map("special_instructions")
+  options              OrderItemOption[]
+}
+
+model OrderItemOption {
+  id                 String    @id @default(uuid())
+  orderItemId        String    @map("order_item_id")
+  orderItem          OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  nameSnapshot       String    @map("name_snapshot")
+  priceDeltaSnapshot Decimal   @map("price_delta_snapshot") @db.Decimal(10, 2)
+}

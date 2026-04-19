@@ -1,0 +1,40 @@
+.errorHint {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filterGroup {
+  margin-bottom: 1rem;
+}
+
+.filterSelect {
+  padding: 0.5rem;
+  min-width: 160px;
+}
+
+.ordersList {
+  list-style: none;
+}
+
+.orderHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.statusBadge {
+  margin-left: 0.5rem;
+}
+
+.orderMeta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.itemsList {
+  margin-top: 0.75rem;
+  padding-left: 1rem;
+}

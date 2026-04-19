@@ -1,0 +1,26 @@
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.headerActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.stackHeader {
+  margin-bottom: 1.5rem;
+}
+
+.stackHeaderTitle {
+  margin-top: 0.5rem;
+}
+
+.narrowContainer {
+  max-width: 400px;
+  margin-top: 2rem;
+}

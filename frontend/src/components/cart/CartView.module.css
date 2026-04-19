@@ -1,0 +1,53 @@
+.emptyCta {
+  margin-top: 1rem;
+}
+
+.linesList {
+  list-style: none;
+}
+
+.lineRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  gap: 1rem;
+}
+
+.lineMeta {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.lineTotal {
+  font-size: 0.9rem;
+}
+
+.qtyControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.summary {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.summaryTotal {
+  font-weight: bold;
+  margin-top: 0.25rem;
+}
+
+.checkoutCta {
+  margin-top: 1rem;
+  display: inline-block;
+}
